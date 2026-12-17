@@ -2,32 +2,61 @@
 
 ### Blood Donation Management System
 
-Blood Shield is a web-based blood donation management system designed to organize donor information, simplify donor lookup, and provide an overview of available blood units.
+Blood Shield is a web-based blood donation management system designed to organize donor information, manage blood donations, track available blood units, and simplify blood request management.
 
-The project aims to make blood donation management more organized, accessible, and efficient.
+The project aims to make blood bank operations more organized, accessible, and efficient through a simple and responsive web application.
 
 ---
 
-## 🌐 Live Demo
+## 🌐 Deployment Status
 
-Blood Shield will be available online so users can explore and interact with the application without installing it locally.
+- **Hosting Platform:** Render
+- **Application URL:** not available
+- **GitHub Repository:** https://github.com/CIS-Ahmad/Blood-Shield
 
-- **Live Application:** https://blood-shield.onrender.com/
-- **Demo Access:** Public access will be available after deployment.
+> **Deployment Notice:** The Laravel application has been deployed to Render, but the website is not currently fully operational. The application depends on a Microsoft SQL Server database that is currently hosted locally on the developer's computer. Since Render cannot directly access this local database, database-dependent features cannot work in the deployed environment.
 
-> **Note:** The current version is intended for demonstration purposes. It uses session-based storage rather than a production database, so data is temporary and not shared between visitors.
+> Cloud database hosting and migration of the existing database, including its data, are required before the website can become fully functional online.
 
 ---
 
 ## ✨ Features
 
-- **Dashboard:** Overview of donors, donations, and blood availability.
-- **Donor Management:** View and manage registered donor information.
-- **Donor Registration:** Register new donors with personal and blood type information.
-- **Donor Details:** View individual donor profiles and contact information.
-- **Donor Search:** Search for donors using their unique ID.
-- **Blood Storage:** View available blood units by blood type.
-- **About Us:** Information about the system and its mission.
+### Dashboard
+- Overview of registered donors.
+- Total donations.
+- Available blood units.
+- Today's donations.
+
+### Donor Management
+- View registered donors.
+- Register new donors.
+- View individual donor profiles.
+- Search for donors using their unique ID.
+- Check email availability before registration.
+- Prevent duplicate email registration.
+
+### Donation Management
+- Search for donors.
+- Retrieve donor information from the database.
+
+### Blood Storage
+- View available blood units.
+- Display availability by blood type.
+- Exclude expired or unavailable donations.
+
+### Blood Request Management
+- Create blood requests.
+- Select blood type and requested quantity.
+- Check available stock.
+- Automatically update blood availability when a request is created.
+- View request history.
+
+### Admin Management
+- Admin authentication.
+- Main administrator verification through email.
+- Create and manage administrator accounts.
+- Protected administrator deletion with email verification.
 
 ---
 
@@ -35,15 +64,41 @@ Blood Shield will be available online so users can explore and interact with the
 
 | Technology | Purpose |
 |---|---|
-| PHP | Backend programming |
+| PHP 8.4 | Backend programming |
 | Laravel 13 | Web application framework |
+| Microsoft SQL Server | Database management |
+| Eloquent ORM | Database interaction |
 | HTML5 | Page structure |
 | CSS3 | Styling |
 | Bootstrap 5 | Responsive UI |
 | JavaScript | Frontend interactions |
 | Bootstrap Icons | Interface icons |
 | Laravel Blade | Templating engine |
+| Resend | Email delivery |
 | Git & GitHub | Version control |
+| Render | Application hosting |
+
+---
+
+## 🗄️ Database
+
+Blood Shield uses Microsoft SQL Server as its database management system.
+
+The database includes the following main tables:
+
+- `Admin`
+- `Person`
+- `Blood_Type`
+- `Blood_Donation`
+- `Blood_Req`
+
+The application uses Laravel Eloquent models and relationships to communicate with the database.
+
+**Current database status:**
+
+The database is configured and working in the local development environment. However, it has not yet been hosted online.
+
+The existing database structure and records need to be migrated to a cloud-hosted SQL Server instance before the deployed application can operate correctly.
 
 ---
 
@@ -57,7 +112,10 @@ The system currently includes:
 4. Donor Details
 5. Donations
 6. Blood Storage
-7. About Us
+7. Blood Requests
+8. Admin Management
+9. Login
+10. About Us
 
 ---
 
@@ -67,12 +125,12 @@ Follow these steps to run Blood Shield locally.
 
 ### Prerequisites
 
-Make sure you have installed:
-
-- PHP
-- Composer
-- Node.js and npm
-- Git
+- PHP 8.4 or compatible version.
+- Composer.
+- Microsoft SQL Server.
+- SQL Server PHP extensions (`sqlsrv` and `pdo_sqlsrv`).
+- Node.js and npm (if frontend dependencies are needed).
+- Git.
 
 ### 1. Clone the repository
 
@@ -104,25 +162,49 @@ copy .env.example .env
 php artisan key:generate
 ```
 
-### 6. Install frontend dependencies
+### 6. Configure the database
+
+Create or restore the BloodShield database in SQL Server.
+
+Configure your `.env` file:
+
+```env
+DB_CONNECTION=sqlsrv
+DB_HOST=YOUR_SQL_SERVER_HOST
+DB_PORT=
+DB_DATABASE=BloodShield
+DB_USERNAME=YOUR_DATABASE_USERNAME
+DB_PASSWORD=YOUR_DATABASE_PASSWORD
+```
+
+Make sure the existing database tables and relationships are available.
+
+### 7. Configure email (optional)
+
+Blood Shield uses Resend for email verification.
+
+```env
+MAIL_MAILER=resend
+RESEND_API_KEY=YOUR_RESEND_API_KEY
+MAIL_FROM_ADDRESS=YOUR_SENDER_ADDRESS
+MAIL_FROM_NAME="Blood Shield"
+```
+
+Never upload your actual `.env` file or API credentials to GitHub.
+
+### 8. Install frontend dependencies (if required)
 
 ```bash
 npm install
 ```
 
-### 7. Build frontend assets
-
-```bash
-npm run build
-```
-
-### 8. Start the development server
+### 9. Start the development server
 
 ```bash
 php artisan serve
 ```
 
-Open the application in your browser:
+Open:
 
 `http://127.0.0.1:8000`
 
@@ -130,23 +212,35 @@ Open the application in your browser:
 
 ## 🚧 Development Status
 
-Blood Shield is currently under development.
+Blood Shield is actively under development.
 
-The current version uses Laravel sessions for donor data storage, with sample data for demonstration purposes.
+### Completed
+- Laravel application structure.
+- SQL Server database integration locally.
+- Eloquent models and relationships.
+- Donor registration and management.
+- Database-backed authentication.
+- Email verification using Resend.
+- Administrator management.
+- Blood storage calculations.
+- Blood request creation and stock updates.
+- Initial deployment to Render.
 
-Planned improvements include:
-
-- Database integration.
+### Planned
+- Host SQL Server in a cloud environment.
+- Migrate the existing database structure and records.
+- Connect the Render application to the hosted database.
+- Test all features in the online environment.
 - Complete donation recording and history management.
-- Dynamic blood storage calculations.
-- Improved data validation and management.
-- Production deployment.
+- Additional testing and security improvements.
 
 ---
 
 ## 🎯 Project Goal
 
-The goal of Blood Shield is to provide a simple and organized platform for managing blood donors and blood availability, with the potential to expand into a more complete blood bank management system.
+The goal of Blood Shield is to provide a simple and organized platform for managing blood donors, donations, blood requests, and blood availability.
+
+The project aims to improve the organization of blood bank operations and provide a foundation for a more complete blood bank management system.
 
 ---
 
@@ -160,4 +254,4 @@ GitHub: [@CIS-Ahmad](https://github.com/CIS-Ahmad)
 
 ## 📄 License
 
-This project is open-source and currently intended for educational and demonstration purposes.****
+This project is open-source and currently intended for educational and demonstration purposes.
