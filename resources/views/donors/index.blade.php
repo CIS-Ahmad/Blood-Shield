@@ -41,15 +41,15 @@
                                 alt="Donor profile">
 
                             <h5 class="fw-bold text-danger mb-1">
-                                {{ $donor['name'] }}
+                                {{ $donor->Full_Name }}
                             </h5>
 
                             <p class="text-muted small fw-bold mb-2">
-                                Donor #{{ $donor['id'] }}
+                                Donor #{{ $donor->ID }}
                             </p>
 
                             <span class="badge bg-danger mb-3">
-                                {{ $donor['blood_type'] }}
+                                {{ $donor->bloodType->Type }}
                             </span>
 
                             <hr>
@@ -58,20 +58,21 @@
 
                                 <p>
                                     <i class="bi bi-telephone text-danger me-2"></i>
-                                    <span class="fw-bold">{{ $donor['phone'] }}</span>
+                                    <span class="fw-bold">{{ $donor->Phone }}</span>
                                 </p>
 
                                 <p>
                                     <i class="bi bi-envelope text-danger me-2"></i>
-                                    <a href="mailto:{{ $donor['email'] }}"
+                                    <a href="mailto:{{ $donor->Email }}"
                                         class="donor-email fw-semibold text-dark text-decoration-none">
-                                        <span class="fw-bold">{{ $donor['email'] }}</span>
+                                        <span class="fw-bold">{{ $donor->Email }}</span>
                                     </a>
                                 </p>
 
                             </div>
 
-                            <a href="{{ route('donors.show', $donor['id']) }}" class="btn btn-outline-danger w-100">
+                            <a href="{{ route('donors.show', ['id' => $donor->ID]) }}"
+                                class="btn btn-outline-danger w-100">
                                 <span class="fw-bold">View Details</span>
                             </a>
 

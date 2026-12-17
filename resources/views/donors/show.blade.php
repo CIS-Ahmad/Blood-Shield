@@ -17,14 +17,14 @@
                     <img src="{{ asset('images/default-donor.png') }}" class="rounded-circle donor-image mb-3"
                         alt="Donor profile">
 
-                    <h3 class="fw-bold">{{ $donor['name'] }}</h3>
+                    <h3 class="fw-bold"> {{ $donor->Full_Name }}</h3>
 
                     <span class="badge bg-danger fs-6">
-                        {{ $donor['blood_type'] }}
+                        {{ $donor->bloodType->Type }}
                     </span>
 
                     <p class="text-muted mt-3 mb-0">
-                        Donor #{{ $donor['id'] }}
+                        Donor #{{ $donor->ID }}
                     </p>
 
                 </div>
@@ -51,7 +51,7 @@
                                 </div>
                                 <div>
                                     <small class="text-muted">Full Name</small>
-                                    <h6 class="fw-bold mb-0">{{ $donor['name'] }}</h6>
+                                    <h6 class="fw-bold mb-0">{{ $donor->Full_Name }} </h6>
                                 </div>
                             </div>
                         </div>
@@ -65,8 +65,8 @@
                                 <div>
                                     <small class="text-muted">Phone Number</small>
                                     <h6 class="fw-bold mb-0">
-                                        <a href="tel:{{ $donor['phone'] }}" class="text-dark text-decoration-none">
-                                            {{ $donor['phone'] }}
+                                        <a href="tel:{{ $donor->Phone }}" class="text-dark text-decoration-none">
+                                            {{ $donor->Phone }}
                                         </a>
                                     </h6>
                                 </div>
@@ -82,9 +82,9 @@
                                 <div>
                                     <small class="text-muted">Email Address</small>
                                     <h6 class="fw-bold mb-0">
-                                        <a href="mailto:{{ $donor['email'] }}"
+                                        <a href="mailto:{{ $donor->Email }}"
                                             class="donor-email fw-semibold text-dark text-decoration-none">
-                                            {{ $donor['email'] }}
+                                            {{ $donor->Email }}
                                         </a>
                                     </h6>
                                 </div>

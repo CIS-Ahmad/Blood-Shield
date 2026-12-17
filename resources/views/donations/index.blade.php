@@ -19,7 +19,7 @@
                 Find Donor
             </h5>
 
-            <form action="{{ route('donations.search') }}" method="Get">
+            <form action="{{ route('donations.search') }}" method="POST">
                 @csrf
 
                 <div class="row g-2 align-items-center">
@@ -57,20 +57,20 @@
                     <span class="badge bg-success">Donor Found</span>
                 </div>
 
-                <h4 class="fw-bold text-danger">{{ $donor['name'] }}</h4>
+                <h4 class="fw-bold text-danger">{{ $donor->Full_Name }}</h4>
 
                 <p class="text-muted mb-2">
-                    Donor ID: #{{ $donor['id'] }}
+                    Donor ID: #{{ $donor->ID }}
                 </p>
 
                 <p class="mb-2">
                     <i class="bi bi-droplet-fill text-danger me-2"></i>
-                    Blood Type: <strong>{{ $donor['blood_type'] }}</strong>
+                    Blood Type: <strong>{{ $donor->bloodType->Type }}</strong>
                 </p>
 
                 <p class="mb-0">
                     <i class="bi bi-telephone text-danger me-2"></i>
-                    {{ $donor['phone'] }}
+                    {{ $donor->Phone }}
                 </p>
 
             </div>

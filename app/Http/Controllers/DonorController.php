@@ -1,56 +1,65 @@
 <?php
 namespace App\Http\Controllers;
-use App\Repositories\DonorRepository;
 use Illuminate\Http\Request;
-
+use App\Models\Person;
+use App\Models\BloodType;
 class DonorController extends Controller
 {
-    private $donors ;
-    
-    public function __construct()
-    {
-        $this->donors = DonorRepository::all();
-    }
+
 
     public function index()
     {
-        return view('donors.index', [
-            'donors' => $this->donors
-        ]);
+        $donors = Person::with('bloodType')->get();
+
+        return view('donors.index', compact('donors'));
     }
 
     public function show($id)
     {
-        $donor = collect($this->donors)->firstWhere('id', $id);
+        $donor = Person::with('bloodType')->findOrFail($id);
 
-        if (!$donor) {
-            abort(404, 'Donor not found');
-        }
-
-        return view('donors.show', [
-            'donor' => $donor
-        ]);
+        return view('donors.show', compact('donor'));
     }
 
     public function create()
     {
-        return view('donors.create');
+        $bloodTypes = BloodType::all();
+
+        return view('donors.create', compact('bloodTypes'));
     }
 
- public function store(Request $request)
-{
-    $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'phone' => 'required|string|max:20',
-        'email' => 'required|email|max:255',
-        'blood_type' => 'required|in:A+,A-,B+,B-,AB+,AB-,O+,O-',
-    ]);
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'phone' => ['required', 'string', 'max:20'],
+            'email' => 'required|email|unique:Person,Email',
+            'blood_type' => ['required', 'exists:Blood_Type,TypeID'],
+        ]);
 
-    DonorRepository::add($validated);
+        Person::create([
+            'Full_Name' => $validated['name'],
+            'Phone' => $validated['phone'],
+            'Email' => $validated['email'],
+            'TypeID' => $validated['blood_type'],
+        ]);
 
-    return redirect()
-        ->route('donors.index')
-        ->with('success', 'Donor added successfully!');
-}
+        return redirect()
+            ->route('donors.index')
+            ->with('success', 'Donor added successfully!');
+    }
+
+    public function checkEmail(Request $request)
+        {
+            $request->validate([
+                'email' => 'required|email',
+            ]);
+
+            $exists = Person::where('Email', $request->email)->exists();
+
+            return response()->json([
+                'available' => !$exists,
+            ]);
+        }
 
 }

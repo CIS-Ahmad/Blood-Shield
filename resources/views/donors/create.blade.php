@@ -55,17 +55,26 @@
                         </div>
                     </div>
 
-                    <div class="col-12">
+                    <div class="col-md-6">
                         <label class="form-label fw-semibold">Email Address</label>
+
                         <div class="input-group donor-input">
                             <span class="input-group-text">
                                 <i class="bi bi-envelope"></i>
                             </span>
-                            <input type="email" name="email" class="form-control" placeholder="donor@example.com"
-                                required>
-                        </div>
-                    </div>
 
+                            <input type="email" name="email" id="email" class="form-control"
+                                placeholder="donor@example.com" value="{{ old('email') }}" required>
+                        </div>
+
+                        <div id="email-feedback" class="small mt-1"></div>
+
+                        @error('email')
+                            <div class="text-danger small mt-1">
+                                {{ $message }}
+                            </div>
+                        @enderror
+                    </div>
                 </div>
 
                 <hr class="my-4">
@@ -75,16 +84,14 @@
 
                 <div class="row g-3">
 
-                    @foreach (['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] as $type)
+                    @foreach ($bloodTypes as $type)
                         <div class="col-6 col-sm-3">
-                            <input type="radio" class="btn-check" name="blood_type"
-                                id="blood_{{ str_replace('+', 'plus', str_replace('-', 'minus', $type)) }}"
-                                value="{{ $type }}" required>
+                            <input type="radio" class="btn-check" name="blood_type" id="blood_{{ $type->TypeID }}"
+                                value="{{ $type->TypeID }}" required>
 
-                            <label class="blood-type-card"
-                                for="blood_{{ str_replace('+', 'plus', str_replace('-', 'minus', $type)) }}">
+                            <label class="blood-type-card" for="blood_{{ $type->TypeID }}">
                                 <i class="bi bi-droplet-fill"></i>
-                                <span>{{ $type }}</span>
+                                <span>{{ $type->Type }}</span>
                             </label>
                         </div>
                     @endforeach
@@ -96,7 +103,7 @@
                         Cancel
                     </a>
 
-                    <button type="submit" class="btn btn-danger px-4">
+                    <button type="submit" class="btn btn-danger px-4" id="submitButton">
                         <i class="bi bi-person-plus me-1"></i>
                         Register Donor
                     </button>
@@ -190,4 +197,95 @@
             min-height: 105px;
         }
     </style>
+
+    <script>
+        const emailInput = document.getElementById('email');
+        const emailFeedback = document.getElementById('email-feedback');
+        const submitButton = document.getElementById("submitButton");
+
+        let emailAvailable = false;
+        let requestNumber = 0;
+
+        submitButton.disabled = true;
+
+        emailInput.addEventListener('input', function() {
+            requestNumber++;
+            emailAvailable = false;
+            submitButton.disabled = true;
+
+            emailFeedback.textContent = '';
+            emailFeedback.className = 'small mt-1';
+        });
+
+        emailInput.addEventListener('blur', async function() {
+            const email = this.value.trim();
+            const currentRequest = ++requestNumber;
+
+            emailAvailable = false;
+            submitButton.disabled = true;
+
+            emailFeedback.textContent = '';
+            emailFeedback.className = 'small mt-1';
+
+            if (!email || !emailInput.checkValidity()) {
+                return;
+            }
+
+            emailFeedback.textContent = 'Checking email...';
+            emailFeedback.classList.add('text-muted');
+
+            try {
+                const response = await fetch(
+                    `{{ route('donors.checkEmail') }}?email=${encodeURIComponent(email)}`
+                );
+
+                if (!response.ok) {
+                    throw new Error('Request failed');
+                }
+
+                const data = await response.json();
+
+                if (currentRequest !== requestNumber) return;
+                if (emailInput.value.trim() !== email) return;
+
+                if (data.available === true) {
+                    emailAvailable = true;
+                    submitButton.disabled = false;
+
+                    emailFeedback.textContent = 'Email is available!';
+                    emailFeedback.className = 'small mt-1 text-success';
+                } else {
+                    submitButton.disabled = true;
+
+                    emailFeedback.textContent =
+                        'This email is already registered. Please use another email.';
+
+                    emailFeedback.className = 'small mt-1 text-danger';
+                }
+
+            } catch (error) {
+                if (currentRequest !== requestNumber) return;
+
+                emailAvailable = false;
+                submitButton.disabled = true;
+
+                emailFeedback.textContent =
+                    'Email verification failed. Please try again.';
+
+                emailFeedback.className = 'small mt-1 text-danger';
+            }
+        });
+
+        document.querySelector('form').addEventListener('submit', function(event) {
+            if (!emailAvailable) {
+                event.preventDefault();
+                submitButton.disabled = true;
+
+                emailFeedback.textContent =
+                    'Please verify an available email before registering.';
+
+                emailFeedback.className = 'small mt-1 text-danger';
+            }
+        });
+    </script>
 </x-layouts.app>

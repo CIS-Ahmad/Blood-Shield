@@ -20,7 +20,7 @@
                      </div>
                      <div>
                          <p class="text-muted mb-1">Total Available Units</p>
-                         <h2 class="fw-bold mb-0">72</h2>
+                         <h2 class="fw-bold mb-0">{{ $totalAvailableUnits }}</h2>
                      </div>
                  </div>
              </div>
@@ -34,7 +34,7 @@
                      </div>
                      <div>
                          <p class="text-muted mb-1">Blood Types</p>
-                         <h2 class="fw-bold mb-0">8</h2>
+                         <h2 class="fw-bold mb-0">{{ $totalBloodTypes }}</h2>
                      </div>
                  </div>
              </div>
@@ -48,19 +48,6 @@
              <p class="text-muted mb-0 small">Current available quantities by blood type.</p>
          </div>
      </div>
-
-     @php
-         $bloodTypes = [
-             ['type' => 'A+', 'units' => 12],
-             ['type' => 'A-', 'units' => 6],
-             ['type' => 'B+', 'units' => 10],
-             ['type' => 'B-', 'units' => 4],
-             ['type' => 'AB+', 'units' => 8],
-             ['type' => 'AB-', 'units' => 5],
-             ['type' => 'O+', 'units' => 18],
-             ['type' => 'O-', 'units' => 9],
-         ];
-     @endphp
 
      <div class="row g-4">
 
@@ -76,25 +63,26 @@
                              </div>
 
                              <span class="badge bg-light text-danger">
-                                 {{ $blood['type'] }}
+                                 {{ $blood->Type }}
                              </span>
                          </div>
 
                          <h2 class="fw-bold mb-1">
-                             {{ $blood['units'] }}
+                             {{ $blood->available_units }}
                          </h2>
 
                          <p class="text-muted small mb-3">Available Units</p>
 
                          <div class="progress" style="height: 7px;">
-                             <div class="progress-bar bg-danger" style="width: {{ ($blood['units'] / 20) * 100 }}%">
+                             <div class="progress-bar bg-danger"
+                                 style="width: {{ min(($blood->available_units / 20) * 100, 100) }}%">
                              </div>
                          </div>
 
                          <div class="d-flex justify-content-between mt-2">
                              <small class="text-muted">Stock level</small>
                              <small class="fw-semibold text-danger">
-                                 {{ $blood['units'] >= 10 ? 'Good' : 'Low' }}
+                                 {{ $blood->available_units >= 10 ? 'Good' : 'Low' }}
                              </small>
                          </div>
 

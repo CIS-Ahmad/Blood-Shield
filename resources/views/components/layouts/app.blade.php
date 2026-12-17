@@ -144,4 +144,42 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
+@if (session('access_denied'))
+    <div class="modal fade" id="accessDeniedModal" tabindex="-1" aria-labelledby="accessDeniedLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4">
+
+                <div class="modal-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-shield-lock-fill text-danger" style="font-size: 3rem;"></i>
+                    </div>
+
+                    <h4 class="fw-bold mb-2" id="accessDeniedLabel">
+                        Access Denied
+                    </h4>
+
+                    <p class="text-muted mb-4">
+                        {{ session('access_denied') }}
+                    </p>
+
+                    <button type="button" class="btn btn-danger px-4" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = new bootstrap.Modal(
+                document.getElementById('accessDeniedModal')
+            );
+
+            modal.show();
+        });
+    </script>
+@endif
+
 </html>
