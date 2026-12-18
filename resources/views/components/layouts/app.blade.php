@@ -6,6 +6,10 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
+        body {
+            background: linear-gradient(to bottom, #f74d4d, #ffffff) !important;
+        }
+
         /* Dashboard card animation */
         .dashboard-card {
             border: none;
@@ -183,3 +187,4 @@
 @endif
 
 </html>
+

@@ -70,29 +70,34 @@ Route::middleware('check.login')->group(function () {
     Route::post('/donations/record', [DonationController::class, 'store'])
         ->name('donations.store');
 
+    Route::post('/storage/record-donation', [BloodStorageController::class, 'storeDonation'])
+        ->name('storage.storeDonation');
+
 
     // Blood Storage
     Route::get('/storage', [BloodStorageController::class, 'index'])
-    ->name('storage');
+        ->name('storage');
 
+    Route::post('/storage/search-donor', [BloodStorageController::class, 'searchDonor'])
+        ->name('storage.searchDonor');
 
     // About
     Route::get('/about', function () {
         return view('about');
-    })->name('about');
+        })->name('about');
 
 
      // Blood Requests
     Route::get('/blood-requests', [BloodRequestController::class, 'index'])
-    ->name('blood-requests.index');
+        ->name('blood-requests.index');
     
     Route::get('/blood-requests/create', [BloodRequestController::class, 'create'])
-    ->name('blood-requests.create');
+        ->name('blood-requests.create');
 
     Route::post('/blood-requests', [BloodRequestController::class, 'store'])
-    ->name('blood-requests.store');
+        ->name('blood-requests.store');
 
-    Route::middleware('check.main.admin')->group(function () {
+        Route::middleware('check.main.admin')->group(function () {
 
         Route::get('/admins', [AdminController::class, 'index'])
             ->name('admins.index');
@@ -112,13 +117,13 @@ Route::middleware('check.login')->group(function () {
             ->name('admins.destroy');
         
         Route::post('/admins/send-deletion-code', [AdminController::class, 'sendDeletionCode'])
-        ->name('admins.sendDeletionCode');
+            ->name('admins.sendDeletionCode');
 
         Route::post('/admins/verify-deletion', [AdminController::class, 'verifyDeletion'])
-        ->name('admins.verifyDeletion.submit');
+            ->name('admins.verifyDeletion.submit');
 
         Route::post('/admins/cancel-deletion', [AdminController::class, 'cancelDeletion'])
-        ->name('admins.cancelDeletion');
+         ->name('admins.cancelDeletion');
     
     });
 

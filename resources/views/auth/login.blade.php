@@ -31,8 +31,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #f8f9fa, #ffe5e5);
             overflow-y: auto;
+            background: linear-gradient(to bottom, #f74d4d, #ffffff);
         }
 
         .login-card {
@@ -243,3 +243,4 @@
 </body>
 
 </html>
+
